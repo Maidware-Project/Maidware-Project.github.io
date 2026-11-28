@@ -58,8 +58,9 @@
   }
 
   function apply(code) {
-    var strings = dict(code);
-    var meta = LANGS.filter(function (l) { return l.code === code; })[0] || LANGS[0];
+    var safe = isValidLang(code) ? code : "en";
+    var strings = dict(safe);
+    var meta = LANGS.filter(function (l) { return l.code === safe; })[0] || LANGS[0];
 
     textEls.forEach(function (el, i) {
       var value = strings[el.getAttribute("data-i18n")];
@@ -71,23 +72,35 @@
       item.el.setAttribute(item.attr, typeof value === "string" ? value : (attrBase[i] || ""));
     });
 
-    document.documentElement.lang = code;
-    document.documentElement.dir = meta.dir;
+    document.documentElement.lang = meta.code;
+    document.documentElement.dir = meta.dir === "rtl" ? "rtl" : "ltr";
     if (langLabel) langLabel.textContent = meta.name;
 
     Array.prototype.forEach.call(document.querySelectorAll(".lang-option"), function (btn) {
-      btn.setAttribute("aria-checked", btn.getAttribute("data-lang") === code ? "true" : "false");
+      btn.setAttribute("aria-checked", btn.getAttribute("data-lang") === safe ? "true" : "false");
     });
 
-    try { localStorage.setItem(STORAGE, code); } catch (e) { /* private mode */ }
+    try { localStorage.setItem(STORAGE, safe); } catch (e) { /* private mode */ }
+  }
+
+  function isValidLang(code) {
+    return typeof code === "string" && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(code) &&
+      LANGS.some(function (l) { return l.code === code; });
+  }
+
+  function langBase() {
+    var cs = document.currentScript;
+    if (cs && cs.src) return new URL("lang/", cs.src).href;
+    return new URL("js/lang/", document.baseURI).href;
   }
 
   function load(code, done) {
+    if (!isValidLang(code)) { done(); return; }
     if (code === "en" || window.MAIDWARE_I18N[code]) { done(); return; }
     var script = document.createElement("script");
-    script.src = "js/lang/" + code + ".js";
+    script.src = langBase() + code + ".js";
     script.onload = done;
-    script.onerror = done;
+    script.onerror = function () { done(); };
     document.head.appendChild(script);
   }
 
@@ -153,14 +166,17 @@
   var saved = null;
   try { saved = localStorage.getItem(STORAGE); } catch (e) { /* private mode */ }
 
-  var initial = saved;
+  var initial = isValidLang(saved) ? saved : null;
   if (!initial) {
     var want = (navigator.language || "en").slice(0, 2).toLowerCase();
     var match = LANGS.filter(function (l) { return l.code === want; })[0];
     initial = match ? match.code : "en";
   }
 
-  window.MAIDWARE_SET_LANG = function (code) { load(code, function () { apply(code); }); };
+  window.MAIDWARE_SET_LANG = function (code) {
+    if (!isValidLang(code)) return;
+    load(code, function () { apply(code); });
+  };
 
   load(initial, function () { apply(initial); });
 })();
