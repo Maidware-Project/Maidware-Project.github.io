@@ -64,7 +64,9 @@
 
     textEls.forEach(function (el, i) {
       var value = strings[el.getAttribute("data-i18n")];
-      el.innerHTML = typeof value === "string" ? value : textBase[i];
+      var out = typeof value === "string" ? value : textBase[i];
+      if (/[<>&]/.test(textBase[i])) el.innerHTML = out;
+      else el.textContent = out;
     });
 
     attrEls.forEach(function (item, i) {

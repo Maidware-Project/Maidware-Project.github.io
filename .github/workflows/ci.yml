@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: syntax
+        run: |
+          node --check js/main.js
+          node --check js/i18n.js
+          node --check js/theme-boot.js
+      - name: site checks
+        run: python3 tests/check.py
