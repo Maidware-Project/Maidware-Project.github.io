@@ -122,7 +122,7 @@
 
       <h3 data-i18n="faq.q3">what happens if an update fails halfway?</h3>
       <p data-i18n="faq.a3">
-        The Maid AU updater core (in Suite) prints <code>PARTIAL</code>, names the layer that failed, and carries on with
+        Tools print clear status, name what failed, and carry on with
         the rest instead of pretending it finished. it takes a snapshot before and after a real
         run, so there is a state to roll back to.
       </p>
@@ -152,31 +152,15 @@
 
       <h3 data-i18n="faq.q7">do i need kde?</h3>
       <p data-i18n="faq.a7">
-        no, but the suite leans kde where it can: dolphin right-click entries, kde connect first
-        for MaidShare, plasma shortcuts for the runner. elsewhere it uses what is actually
-        installed.
+        no, but some features lean kde where it can: plasma shortcuts for the runner, tray integration for Maid BT. elsewhere it uses what is actually installed.
       </p>
 
       <h3 data-i18n="faq.q8">do i have to install everything?</h3>
       <p data-i18n="faq.a8">
-        no. install the tools you want; they stand alone. Maid Suite is the optional unified front end that can install/update and check the whole set (with Helper + AU cores embedded).
+        no. install the tool you want; Maid BT and Maid Runner both stand alone.
       </p>
 
       <h2 data-i18n="faq.tools.title">the tools</h2>
-
-      <h3 data-i18n="faq.q9">MaidShare: does my phone need an app?</h3>
-      <p data-i18n="faq.a9">
-        no. it picks a route on its own: kde connect if the phone is paired on the same wifi,
-        usb/adb if there is no network, otherwise a temporary wifi page with a qr code. it tells
-        you which one it used.
-      </p>
-
-      <h3 data-i18n="faq.q10">MaidShare: my phone can't open the page.</h3>
-      <p data-i18n="faq.a10">
-        that is almost always the firewall, not the script. MaidShare prints the exact command to
-        open the port for that session, and the link expires, so you are not leaving a hole
-        behind.
-      </p>
 
       <h3 data-i18n="faq.q11">Maid Runner: how do i change the theme?</h3>
       <p data-i18n="faq.a11">
@@ -233,8 +217,6 @@
       <div>
         <h4 data-i18n="footer.tools">tools</h4>
         <ul>
-          <li><a href="../guides/#guide-maid-suite">Maid Suite</a></li>
-          <li><a href="../guides/#guide-maidshare">MaidShare</a></li>
           <li><a href="../guides/#guide-maid-runner">Maid Runner</a></li>
           <li><a href="../guides/#guide-maid-bt">Maid BT</a></li>
         </ul>
@@ -247,7 +229,7 @@
           <li><a href="../faq/" data-i18n="nav.faq">faq</a></li>
           <li><a href="../contributions/">contributions</a></li>
           <li><a href="../conduct/" data-i18n="footer.conduct">code of conduct</a></li>
-          <li><a href="https://github.com/Maidware-Project/Maidshare/issues" data-i18n="footer.issues">issues</a></li>
+          <li><a href="https://github.com/Maidware-Project/Maid-BT/issues" data-i18n="footer.issues">issues</a></li>
         </ul>
       </div>
       <div>
