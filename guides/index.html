@@ -282,11 +282,14 @@ Bluetooth Off ~/.local/bin/bluetooth-toggle.sh off</pre>
             <h5>intent push (automatic, MacroDroid / Tasker)</h5>
             <p>
               Your phone tells the PC what’s playing over your LAN. Needs: the PC on a
-              stable address (DHCP reservation), TCP <strong>8899</strong> open on the PC
-              firewall, and the token from <code>~/.config/bt-intent.token</code>.
-              Base URL: <code>http://PC_IP:8899</code>. Send the token as an
-              <code>X-Token</code> header (preferred) — <code>?token=</code> also works but
-              puts the token in the URL.
+              stable address (DHCP reservation), the listener bound for LAN access
+              (<code>MAID_INTENT_BIND=0.0.0.0</code>; it listens on localhost by default),
+              TCP <strong>8899</strong> open on the PC firewall, and the token from
+              <code>~/.config/bt-intent.token</code>. Base URL:
+              <code>http://PC_IP:8899</code>. Send the token as an
+              <code>X-Token</code> header. The legacy <code>?token=</code> query only
+              works with <code>MAID_INTENT_ALLOW_QUERY_TOKEN=1</code> and puts the token
+              in the URL.
             </p>
             <pre class="code-block"><span class="c"># phone event          →  GET endpoint       →  PC action</span>
 music starts (on buds)  →  /phone_playing     →  parks audio, hands off 4h
@@ -308,8 +311,9 @@ health check            →  /health            →  returns ok</pre>
             </p>
             <div class="callout">
               <p>
-                <strong>LAN only.</strong> The token rides plain HTTP on your own network —
-                fine at home. <strong>Never</strong> expose port 8899 past your router.
+                <strong>LAN only.</strong> The token travels as plain HTTP on your own
+                network, which is fine at home. <strong>Never</strong> expose port 8899 past
+                your router.
                 Aggressive battery killers (Samsung, Xiaomi/MIUI, Huawei, OnePlus/Oppo/Realme,
                 Vivo — menus change often) can stop automations; exempt the app. See
                 <a href="https://dontkillmyapp.com" target="_blank" rel="noopener">dontkillmyapp.com</a>
