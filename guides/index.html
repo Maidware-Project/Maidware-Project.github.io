@@ -259,8 +259,19 @@ bluetooth-toggle.sh off        <span class="c"># disconnect + radio off</span></
             </p>
             <p data-i18n="t.bt.extra">
               also optional, and off unless you turn them on: the phone remote
-              (<code>phone/</code>, macrodroid or tasker), battery-aware profile
-              switching, and a wireplumber no-suspend option for instant playback.
+              (<code>phone/</code>, macrodroid or tasker), battery-aware codec
+              switching (<code>BATTERY_BOOST=1</code>), idle disconnect
+              (<code>saver</code>), and a wireplumber no-suspend option for
+              instant playback (at some earbud battery cost).
+            </p>
+            <p>
+              soundcore device control also has a low-latency gaming switch:
+              <code>maid-soundcore gaming on|off|toggle</code>, or the
+              <strong>Gaming mode</strong> switch on the equalizer page. It is
+              off by default because it uses more battery. Only one app can own
+              the buds' vendor control channel at a time - if the phone's
+              Soundcore/OpenSCQ30 app is connected, close it before using the
+              PC controls.
             </p>
             <h4 id="guide-bt-phone-remote">phone remote (optional, LAN)</h4>
             <p>
