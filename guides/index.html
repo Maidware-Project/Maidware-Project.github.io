@@ -250,16 +250,17 @@ bluetooth-toggle.sh off        <span class="c"># disconnect + radio off</span></
               protocol was reverse engineered by the open source openscq30 project;
               Maid BT ships its own clean-room python implementation (GPL-3.0-or-later, forkable/open source)
               and keeps OpenSCQ30 protocol credit. stereo quality
-              defaults to aac/sbc-xq now - ldac is opt-in again from the helper,
-              because several realtek adapters stall its packets. the paired phone
+              defaults to aac/sbc-xq/sbc now - ldac stays off because several realtek
+              adapters stall its packets; the helper's quality lock keeps the best
+              safe codec available. the paired phone
               also gets three kde connect run commands ("earbuds: audio on pc",
               "earbuds: audio on phone", "earbuds: who has audio") that wrap the same
               switcher, and your own entries in that list are never touched.
             </p>
             <p data-i18n="t.bt.extra">
               also optional, and off unless you turn them on: the phone remote
-              (<code>phone/</code>, macrodroid or tasker), pausing ldac when the battery is
-              low, and a wireplumber fix for a start that lags a second behind.
+              (<code>phone/</code>, macrodroid or tasker), battery-aware profile
+              switching, and a wireplumber no-suspend option for instant playback.
             </p>
             <h4 id="guide-bt-phone-remote">phone remote (optional, LAN)</h4>
             <p>
@@ -507,9 +508,10 @@ update-all.sh --check</pre>
           <h3 data-i18n="faq.services.title">do these install background services?</h3>
           <p data-i18n="faq.services.body">
             MaidShare, Maid Runner, and Maid Suite don't - they run when you call
-            them and exit. Maid BT ships optional systemd units for its watcher and phone
-            listener. maid watcher runs as a normal user process through xdg autostart, so
-            it doesn't care which init you use.
+            them and exit. Maid BT ships optional units for its watcher and phone
+            listener. On systemd those are user units; OpenRC, dinit, runit/s6 and
+            autostart-only setups are supported too, and the resume hook restarts
+            WirePlumber through whichever user session manager is present.
           </p>
 
           <h3 data-i18n="faq.test.title">how do i test a change safely?</h3>
