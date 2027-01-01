@@ -57,6 +57,7 @@ Legacy single-file URLs (e.g. `guides.html`, `faq.html`) are kept as redirects f
 ## Related Maidware projects
 - [Maid BT](https://github.com/Maidware-Project/Maid-BT)
 - [Maid Runner](https://github.com/Maidware-Project/Maid-Runner)
+- [VAUR](https://vaur.butterfly.so) - verified AUR subset used by the Arch packages ([source](https://github.com/bflycomputer/vaur))
 
 ## Contributing
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).

@@ -469,6 +469,17 @@ services.maid-bt.maidWatcher.enable = true; <span class="c"># optional</span></p
           <p class="note" data-i18n="distros.note">
             arch: add <code>pacman-contrib</code> if you want <code>checkupdates</code> for update checks without touching your local database.
           </p>
+
+          <h3>arch and derivatives: vaur</h3>
+          <p>
+            the arch packages can also come from <a href="https://vaur.butterfly.so">vaur</a>
+            (<a href="https://github.com/bflycomputer/vaur">source</a>), a verified subset of the
+            AUR that works as a drop-in replacement. point yay at it once:
+          </p>
+          <pre class="code-block">yay --aururl https://vaur.butterfly.so --aurrpcurl https://vaur.butterfly.so/rpc --save
+yay -Scc --aur    <span class="c"># refresh the aur package cache</span></pre>
+          <p>for paru, add <code>AurUrl = https://vaur.butterfly.so</code> under <code>[options]</code> in your <code>paru.conf</code>, then run:</p>
+          <pre class="code-block">paru -Sccd --aur</pre>
         </section>
 
         <section id="safety">
@@ -593,6 +604,7 @@ update-all.sh --check</pre>
           <li><a href="../contributions/">contributions</a></li>
           <li><a href="../conduct/" data-i18n="footer.conduct">code of conduct</a></li>
           <li><a href="https://github.com/Maidware-Project/Maid-BT/issues" data-i18n="footer.issues">issues</a></li>
+          <li><a href="https://vaur.butterfly.so">vaur (verified aur)</a></li>
         </ul>
       </div>
       <div>
